@@ -1,0 +1,8 @@
+namespace STI_Control
+{
+    [default_interface]
+    runtimeclass ManufacturingPage : Microsoft.UI.Xaml.Controls.Page
+    {
+        ManufacturingPage();
+    }
+}

@@ -1,0 +1,355 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="STI_Control.ManufacturingPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:STI_Control"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Padding="12" RowSpacing="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Back" Click="OnBackClick" />
+            <TextBlock Text="Manufacturing View" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="8">
+
+                <!-- ============ Group 1: Cooler Loop ============ -->
+                <Border BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="4" Padding="10">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Cooler Loop" FontWeight="SemiBold" FontSize="16" />
+
+                        <!-- Loop Enable -->
+                        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                            <TextBlock Text="Auto Frequency Adjust?" VerticalAlignment="Center" />
+                            <CheckBox x:Name="MfgAutoFreq" Content="On" MinWidth="0" VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <Border Height="1" Background="{ThemeResource ControlStrokeColorDefaultBrush}" />
+
+                        <!-- Loop Setpoints -->
+                        <TextBlock Text="Cooler Loop Setpoints" FontWeight="SemiBold" />
+                        <Grid ColumnSpacing="8" RowSpacing="4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="100" />
+                                <ColumnDefinition Width="100" />
+                                <ColumnDefinition Width="60" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="32" />
+                                <RowDefinition Height="32" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="Cooler Power" VerticalAlignment="Center" />
+                            <TextBlock x:Name="MfgPowerMeas" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgPowerSet" Grid.Column="2" SmallChange="0.1" Value="0" />
+                            <TextBlock Grid.Column="3" Text="W" VerticalAlignment="Center" />
+                            <Button Grid.Column="4" Content="Set Power" Click="OnMfgSetPowerClick" MinWidth="100" HorizontalAlignment="Left" />
+
+                            <TextBlock Grid.Row="1" Text="Cooler Frequency" VerticalAlignment="Center" />
+                            <TextBlock x:Name="MfgFreqMeas" Grid.Row="1" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgFreqSet" Grid.Row="1" Grid.Column="2" SmallChange="0.01" Value="60" />
+                            <TextBlock Grid.Row="1" Grid.Column="3" Text="Hz" VerticalAlignment="Center" />
+                            <Button Grid.Row="1" Grid.Column="4" Content="Set Frequency" Click="OnMfgSetFreqClick" MinWidth="120" HorizontalAlignment="Left" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- ============ Group 2: Cooler Bounds & Coefficients ============ -->
+                <Border BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="4" Padding="10">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Cooler Bounds &amp; Coefficients" FontWeight="SemiBold" FontSize="16" />
+
+                        <TextBlock Text="Cooler Bounds Data" FontWeight="SemiBold" />
+                        <Grid ColumnSpacing="12" RowSpacing="6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="50" />
+                                <ColumnDefinition Width="40" />
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="50" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="34" /><RowDefinition Height="34" /><RowDefinition Height="34" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="Cooler Power" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgPBndMin" Grid.Column="1" Value="0" SmallChange="1" />
+                            <NumberBox x:Name="MfgPBndMax" Grid.Column="2" Value="0" SmallChange="1" />
+                            <TextBlock Grid.Column="3" Text="W" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="1" Text="Input Voltage" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgVBndMin" Grid.Row="1" Grid.Column="1" Value="0" SmallChange="1" />
+                            <NumberBox x:Name="MfgVBndMax" Grid.Row="1" Grid.Column="2" Value="0" SmallChange="1" />
+                            <TextBlock Grid.Row="1" Grid.Column="3" Text="V" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="2" Text="Cooler Impedance" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgZBndMin" Grid.Row="2" Grid.Column="1" Value="0" SmallChange="0.1" />
+                            <NumberBox x:Name="MfgZBndMax" Grid.Row="2" Grid.Column="2" Value="0" SmallChange="0.1" />
+                            <TextBlock Grid.Row="2" Grid.Column="3" Text="ohm" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Column="5" Text="Cooler Frequency" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgFBndMin" Grid.Column="6" Value="60" SmallChange="0.01" />
+                            <NumberBox x:Name="MfgFBndMax" Grid.Column="7" Value="60" SmallChange="0.01" />
+                            <TextBlock Grid.Column="8" Text="Hz" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="1" Grid.Column="5" Text="Cooler Power Error" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgEBndMin" Grid.Row="1" Grid.Column="6" Value="0" SmallChange="1" />
+                            <NumberBox x:Name="MfgEBndMax" Grid.Row="1" Grid.Column="7" Value="0" SmallChange="1" />
+                            <TextBlock Grid.Row="1" Grid.Column="8" Text="W" VerticalAlignment="Center" />
+
+                            <Button Grid.Row="2" Grid.Column="6" Grid.ColumnSpan="3" Content="Set Power Bounds"
+                                    Click="OnMfgSetPBoundsClick" HorizontalAlignment="Left" MinWidth="140" Margin="32,0,0,0" />
+                        </Grid>
+
+                        <Border Height="1" Background="{ThemeResource ControlStrokeColorDefaultBrush}" />
+
+                        <TextBlock Text="Cooler Limit Coefficients" FontWeight="SemiBold" />
+                        <Grid ColumnSpacing="8" RowSpacing="4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="170" />
+                                <ColumnDefinition Width="70" />
+                                <ColumnDefinition Width="70" />
+                                <ColumnDefinition Width="45" />
+                                <ColumnDefinition Width="45" />
+                                <ColumnDefinition Width="170" />
+                                <ColumnDefinition Width="70" />
+                                <ColumnDefinition Width="70" />
+                                <ColumnDefinition Width="45" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="32" /><RowDefinition Height="32" /><RowDefinition Height="32" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="Input Voltage Limit" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgVinLimMin" Grid.Column="1" Value="0" SmallChange="0.1" />
+                            <NumberBox x:Name="MfgVinLimMax" Grid.Column="2" Value="0" SmallChange="0.1" />
+                            <TextBlock Grid.Column="3" Text="V" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Column="5" Text="Cooler Phase Limit" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgPhLimMin" Grid.Column="6" Value="0" SmallChange="1" />
+                            <NumberBox x:Name="MfgPhLimMax" Grid.Column="7" Value="0" SmallChange="1" />
+                            <TextBlock Grid.Column="8" Text="°" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="1" Text="Cooler Reject Temp Limit" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgTrejLimMin" Grid.Row="1" Grid.Column="1" Value="0" SmallChange="0.1" />
+                            <NumberBox x:Name="MfgTrejLimMax" Grid.Row="1" Grid.Column="2" Value="0" SmallChange="0.1" />
+                            <TextBlock Grid.Row="1" Grid.Column="3" Text="°C" VerticalAlignment="Center" />
+
+                            <Button Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Content="Set Vin/Trej Limits"
+                                    Click="OnMfgSetLimitsClick" HorizontalAlignment="Left" MinWidth="145" />
+                            <Button Grid.Row="2" Grid.Column="6" Grid.ColumnSpan="2" Content="Set Phase Limit"
+                                    Click="OnMfgSetPhaseLimitClick" HorizontalAlignment="Left" MinWidth="145" />
+                        </Grid>
+
+                        <Border Height="1" Background="{ThemeResource ControlStrokeColorDefaultBrush}" />
+
+                        <TextBlock Text="Cooler Frequency Coefficients" FontWeight="SemiBold" />
+                        <Grid ColumnSpacing="8" RowSpacing="4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="40" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="32" /><RowDefinition Height="32" /><RowDefinition Height="32" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="Cooler Power" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgFreqC2" Grid.Column="1" Value="0" SmallChange="0.001" />
+                            <NumberBox x:Name="MfgFreqC1" Grid.Column="2" Value="0" SmallChange="0.001" />
+                            <NumberBox x:Name="MfgFreqC0" Grid.Column="3" Value="60" SmallChange="0.01" />
+                            <TextBlock Grid.Column="4" Text="Hz" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="1" Text="Ambient Temperature" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgFreqA2" Grid.Row="1" Grid.Column="1" Value="0" SmallChange="0.001" />
+                            <NumberBox x:Name="MfgFreqA1" Grid.Row="1" Grid.Column="2" Value="0" SmallChange="0.001" />
+                            <NumberBox x:Name="MfgFreqA0" Grid.Row="1" Grid.Column="3" Value="60" SmallChange="0.01" />
+                            <TextBlock Grid.Row="1" Grid.Column="4" Text="Hz" VerticalAlignment="Center" />
+
+                            <Button Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Content="Set Freq Coefficients"
+                                    Click="OnMfgSetFreqCoefClick" HorizontalAlignment="Left" MinWidth="180" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- ============ Group 3: Cooldown Table & Power Loop ============ -->
+                <Border BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="4" Padding="10">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Cooldown &amp; Power Loop" FontWeight="SemiBold" FontSize="16" />
+
+                        <TextBlock Text="Cooldown Table Coefficients" FontWeight="SemiBold" />
+                        <Grid ColumnSpacing="8" RowSpacing="4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="70" />
+                                <ColumnDefinition Width="70" />
+                                <ColumnDefinition Width="70" />
+                                <ColumnDefinition Width="70" />
+                                <ColumnDefinition Width="70" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="32" />
+                                <RowDefinition Height="32" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="Trej 2nd" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgCdTrej2" Grid.Column="1" Value="0" SmallChange="1" />
+                            <NumberBox x:Name="MfgCdTrej1" Grid.Column="2" Value="0" SmallChange="1" />
+                            <NumberBox x:Name="MfgCdTcsw2" Grid.Column="3" Value="0" SmallChange="1" />
+                            <NumberBox x:Name="MfgCdTcsw1" Grid.Column="4" Value="0" SmallChange="1" />
+                            <NumberBox x:Name="MfgCdPower" Grid.Column="5" Value="0" SmallChange="1" />
+
+                            <Button Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Content="Set Cooldown Table"
+                                    Click="OnMfgSetCooldownClick" HorizontalAlignment="Left" MinWidth="180" />
+                        </Grid>
+
+                        <Border Height="1" Background="{ThemeResource ControlStrokeColorDefaultBrush}" />
+
+                        <TextBlock Text="Power Loop Coefficients" FontWeight="SemiBold" />
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="Input New:" VerticalAlignment="Center" Width="80" />
+                            <NumberBox x:Name="MfgPwrNew" Value="0" SmallChange="1" Width="110" />
+                            <TextBlock Text="Shift:" VerticalAlignment="Center" Width="44" Margin="8,0,0,0" />
+                            <NumberBox x:Name="MfgPwrNewShift" Value="0" SmallChange="1" Width="70" />
+                            <TextBlock Text="Input Old:" VerticalAlignment="Center" Width="80" Margin="24,0,0,0" />
+                            <NumberBox x:Name="MfgPwrOld" Value="0" SmallChange="1" Width="110" />
+                            <TextBlock Text="Shift:" VerticalAlignment="Center" Width="44" Margin="8,0,0,0" />
+                            <NumberBox x:Name="MfgPwrOldShift" Value="0" SmallChange="1" Width="70" />
+                            <Button Content="Set" Click="OnMfgSetPowerCoefClick" MinWidth="70" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- ============ Group 4: LNA Bounds ============ -->
+                <Border BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="4" Padding="10">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="LNA Bounds Data" FontWeight="SemiBold" FontSize="16" />
+                        <Grid ColumnSpacing="8" RowSpacing="4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="80" />
+                                <ColumnDefinition Width="80" />
+                                <ColumnDefinition Width="50" />
+                                <ColumnDefinition Width="40" />
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="80" />
+                                <ColumnDefinition Width="80" />
+                                <ColumnDefinition Width="50" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="32" />
+                                <RowDefinition Height="32" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="Internal LNA Current" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgLnaIntMin" Grid.Column="1" Value="0" SmallChange="1" />
+                            <NumberBox x:Name="MfgLnaIntMax" Grid.Column="2" Value="0" SmallChange="1" />
+                            <TextBlock Grid.Column="3" Text="mA" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Column="5" Text="External LNA Current" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgLnaExtMin" Grid.Column="6" Value="0" SmallChange="1" />
+                            <NumberBox x:Name="MfgLnaExtMax" Grid.Column="7" Value="0" SmallChange="1" />
+                            <TextBlock Grid.Column="8" Text="mA" VerticalAlignment="Center" />
+
+                            <Button Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Content="Set LNA Bounds"
+                                    Click="OnMfgSetLnaBoundsClick" HorizontalAlignment="Left" MinWidth="150" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- ============ Group 5: Temperature ============ -->
+                <Border BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="4" Padding="10">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Temperature" FontWeight="SemiBold" FontSize="16" />
+
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="Cold Stage temperature:" VerticalAlignment="Center" Width="150" />
+                            <TextBlock x:Name="MfgTempMeas" Text="-" VerticalAlignment="Center" Width="60" />
+                            <NumberBox x:Name="MfgTempSet" Value="78" SmallChange="0.1" Width="100" />
+                            <TextBlock Text="K" VerticalAlignment="Center" />
+                            <Button Content="Set Temperature" Click="OnMfgSetTempClick" MinWidth="120" />
+                        </StackPanel>
+
+                        <Border Height="1" Background="{ThemeResource ControlStrokeColorDefaultBrush}" />
+
+                        <TextBlock Text="Temperature Loop Coefficient" FontWeight="SemiBold" />
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="Input Upper:" VerticalAlignment="Center" Width="90" />
+                            <NumberBox x:Name="MfgTempCU" Value="0" SmallChange="1" Width="110" />
+                            <TextBlock Text="Shift:" VerticalAlignment="Center" Width="44" Margin="8,0,0,0" />
+                            <NumberBox x:Name="MfgTempCUShift" Value="0" SmallChange="1" Width="70" />
+                            <TextBlock Text="Input Lower:" VerticalAlignment="Center" Width="90" Margin="24,0,0,0" />
+                            <NumberBox x:Name="MfgTempCL" Value="0" SmallChange="1" Width="110" />
+                            <TextBlock Text="Shift:" VerticalAlignment="Center" Width="44" Margin="8,0,0,0" />
+                            <NumberBox x:Name="MfgTempCLShift" Value="0" SmallChange="1" Width="70" />
+                            <Button Content="Set" Click="OnMfgSetTempCoefClick" MinWidth="70" />
+                        </StackPanel>
+
+                        <Border Height="1" Background="{ThemeResource ControlStrokeColorDefaultBrush}" />
+
+                        <TextBlock Text="Temperature Bound Data" FontWeight="SemiBold" />
+                        <Grid ColumnSpacing="8" RowSpacing="4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240" />
+                                <ColumnDefinition Width="100" />
+                                <ColumnDefinition Width="100" />
+                                <ColumnDefinition Width="60" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="32" /><RowDefinition Height="32" /><RowDefinition Height="32" />
+                                <RowDefinition Height="32" /><RowDefinition Height="32" /><RowDefinition Height="32" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="Cold Stage narrow range temperature" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgTcsnMin" Grid.Column="1" Value="0" SmallChange="0.1" />
+                            <NumberBox x:Name="MfgTcsnMax" Grid.Column="2" Value="0" SmallChange="0.1" />
+                            <TextBlock Grid.Column="3" Text="K" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="1" Text="Cold Stage wide range temperature" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgTcswMin" Grid.Row="1" Grid.Column="1" Value="0" SmallChange="0.1" />
+                            <NumberBox x:Name="MfgTcswMax" Grid.Row="1" Grid.Column="2" Value="0" SmallChange="0.1" />
+                            <TextBlock Grid.Row="1" Grid.Column="3" Text="K" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="2" Text="Cooler Rejection temperature" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgTrejMin" Grid.Row="2" Grid.Column="1" Value="0" SmallChange="0.1" />
+                            <NumberBox x:Name="MfgTrejMax" Grid.Row="2" Grid.Column="2" Value="0" SmallChange="0.1" />
+                            <TextBlock Grid.Row="2" Grid.Column="3" Text="°C" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="3" Text="Ambient temperature" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgTambMin" Grid.Row="3" Grid.Column="1" Value="0" SmallChange="0.1" />
+                            <NumberBox x:Name="MfgTambMax" Grid.Row="3" Grid.Column="2" Value="0" SmallChange="0.1" />
+                            <TextBlock Grid.Row="3" Grid.Column="3" Text="°C" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="4" Text="Temperature Loop Error" VerticalAlignment="Center" />
+                            <NumberBox x:Name="MfgTerrMin" Grid.Row="4" Grid.Column="1" Value="0" SmallChange="0.1" />
+                            <NumberBox x:Name="MfgTerrMax" Grid.Row="4" Grid.Column="2" Value="0" SmallChange="0.1" />
+                            <TextBlock Grid.Row="4" Grid.Column="3" Text="K" VerticalAlignment="Center" />
+
+                            <Button Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" Content="Set Temperature Bounds"
+                                    Click="OnMfgSetTempBoundsClick" HorizontalAlignment="Left" MinWidth="200" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

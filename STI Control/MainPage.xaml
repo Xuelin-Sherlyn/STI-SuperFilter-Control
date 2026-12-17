@@ -1,0 +1,370 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="STI_Control.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="STI_Control"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    NavigationCacheMode="Required">
+
+    <Grid>
+        <Grid Padding="12" RowSpacing="8" ColumnSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="140" />
+            <RowDefinition Height="160" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="360" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Connection bar -->
+        <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="Port:" VerticalAlignment="Center" />
+            <ComboBox x:Name="PortCombo" Width="120" DropDownOpened="OnPortComboOpened" />
+            <Button x:Name="OpenButton" Content="Open" Click="OnOpenClick" />
+            <TextBlock x:Name="ConnStatus" VerticalAlignment="Center"
+                       Foreground="Gray" Text="closed" />
+            <Button Content="Manufacturing..." Click="OnManufacturingClick" Margin="16,0,0,0" />
+        </StackPanel>
+
+        <!-- Status -->
+        <Border Grid.Row="1" Grid.Column="0" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                BorderThickness="1" CornerRadius="4" Padding="8">
+            <Grid RowSpacing="4">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Status" FontWeight="SemiBold" FontSize="18"/>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="170" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Cold" VerticalAlignment="Center" />
+                    <TextBlock x:Name="ColdText" Grid.Row="0" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Wide" VerticalAlignment="Center" />
+                    <TextBlock x:Name="WideText" Grid.Row="1" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Power (Pm)" VerticalAlignment="Center" />
+                    <TextBlock x:Name="PowerText" Grid.Row="2" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Power setpoint" VerticalAlignment="Center" />
+                    <TextBlock x:Name="PowerSetText" Grid.Row="3" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="State" VerticalAlignment="Center" />
+                    <TextBlock x:Name="StateText" Grid.Row="4" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Mode" VerticalAlignment="Center" />
+                    <TextBlock x:Name="ModeText" Grid.Row="5" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Vm / Vin" VerticalAlignment="Center" />
+                    <TextBlock x:Name="VoltText" Grid.Row="6" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="7" Grid.Column="0" Text="Im" VerticalAlignment="Center" />
+                    <TextBlock x:Name="AmpText" Grid.Row="7" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="8" Grid.Column="0" Text="PWM" VerticalAlignment="Center" />
+                    <TextBlock x:Name="FreqText" Grid.Row="8" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="9" Grid.Column="0" Text="Trej" VerticalAlignment="Center" />
+                    <TextBlock x:Name="RejText" Grid.Row="9" Grid.Column="1" Text="-" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="10" Grid.Column="0" Text="Tamb" VerticalAlignment="Center" />
+                    <TextBlock x:Name="TambText" Grid.Row="10" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="11" Grid.Column="0" Text="Fault" VerticalAlignment="Center" />
+                    <TextBlock x:Name="FaultText" Grid.Row="11" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="12" Grid.Column="0" Text="FW" VerticalAlignment="Center" />
+                    <TextBlock x:Name="FwText" Grid.Row="12" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="13" Grid.Column="0" Text="Phase" VerticalAlignment="Center" />
+                    <TextBlock x:Name="PhaseText" Grid.Row="13" Grid.Column="1" Text="-" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="14" Grid.Column="0" Text="P limits" VerticalAlignment="Center" />
+                    <TextBlock x:Name="PowerBndText" Grid.Row="14" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="15" Grid.Column="0" Text="T limits" VerticalAlignment="Center" />
+                    <TextBlock x:Name="TempBndText" Grid.Row="15" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="16" Grid.Column="0" Text="Drive/Feed" VerticalAlignment="Center" />
+                    <TextBlock x:Name="DriveText" Grid.Row="16" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="17" Grid.Column="0" Text="Zm" VerticalAlignment="Center" />
+                    <TextBlock x:Name="ZmText" Grid.Row="17" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="18" Grid.Column="0" Text="Power err" VerticalAlignment="Center" />
+                    <TextBlock x:Name="PerrText" Grid.Row="18" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                </Grid>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- Control -->
+        <Border Grid.Row="1" Grid.Column="1" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                BorderThickness="1" CornerRadius="4" Padding="8">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="8">
+                <TextBlock Text="Control" FontWeight="SemiBold" FontSize="18" />
+                <Grid ColumnSpacing="8" RowSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="90" />
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="170" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" />
+                        <RowDefinition Height="40" />
+                        <RowDefinition Height="40" />
+                    </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="T (K):" VerticalAlignment="Center" FontSize="20" />
+                    <NumberBox x:Name="TempBox" Grid.Row="0" Grid.Column="1"
+                               Value="78" Minimum="1" Maximum="400" SmallChange="0.1" FontSize="20" />
+                    <Button Grid.Row="0" Grid.Column="2" Content="Set Temp"
+                            HorizontalAlignment="Stretch" Click="OnSetTempClick" />
+                    <StackPanel Grid.Row="0" Grid.Column="3" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <TextBlock Text="Mode:" VerticalAlignment="Center" Margin="30,0,0,0" />
+                        <RadioButton x:Name="ModeAutoRadio" Content="Auto" GroupName="ModeGroup" Checked="OnModeAutoChecked" IsChecked="True" />
+                        <RadioButton x:Name="ModeManualRadio" Content="Manual" GroupName="ModeGroup" Checked="OnModeManualChecked" />
+                        <TextBlock Text="(Manual→Auto will automatically run the cooler)" FontSize="12" Foreground="Gray"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="P (W):" VerticalAlignment="Center" FontSize="20" />
+                    <NumberBox x:Name="PowerBox" Grid.Row="1" Grid.Column="1"
+                               Value="0" Minimum="0" SmallChange="0.1" FontSize="20" />
+                    <Button Grid.Row="1" Grid.Column="2" Content="Set Power"
+                            HorizontalAlignment="Stretch" Click="OnSetPowerClick" />
+                    <StackPanel Grid.Row="1" Grid.Column="3" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <TextBlock Text="State:" VerticalAlignment="Center" Margin="30,0,0,0" />
+                        <ComboBox x:Name="StateCombo" Width="120" />
+                        <Button Content="Apply" Click="OnApplyStateClick" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <Button Content="Start cooler" Click="OnStartClick" MinWidth="110" />
+                        <Button Content="Stop cooler" Click="OnStopClick" MinWidth="110" />
+                        <Button Content="Clear faults" Click="OnClearFaultsClick" MinWidth="100" />
+                        <TextBlock Text="Freq:" VerticalAlignment="Center" Margin="90,0,0,0" />
+                        <NumberBox x:Name="FreqBox" Width="100" Value="60" Minimum="1" Maximum="2000" SmallChange="1" />
+                        <Button Content="Set Freq" Click="OnSetFreqClick" MinWidth="80" />
+                        <CheckBox x:Name="AutoFreqBox" Content="AutoFreq" VerticalAlignment="Center" Checked="OnAutoFreqChanged" Unchecked="OnAutoFreqChanged" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- System -->
+                <Border Height="1" Background="{ThemeResource ControlStrokeColorDefaultBrush}" Margin="0,12,0,12" />
+                <TextBlock Text="System" FontWeight="SemiBold" FontSize="18" />
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <TextBlock x:Name="SysLna" Text="LNA" />
+                    <TextBlock x:Name="SysPwrReg" Text="PReg" />
+                    <TextBlock x:Name="SysPwrAct" Text="PAct" />
+                    <TextBlock x:Name="SysPwrDuty" Text="PDuty" />
+                    <TextBlock x:Name="SysPwrDrv" Text="PDrv" />
+                    <TextBlock x:Name="SysAutoFreq" Text="FAdj" />
+                    <TextBlock x:Name="SysTmprReg" Text="TReg" />
+                    <TextBlock x:Name="SysTcsnOut" Text="Tcsn" />
+                    <TextBlock x:Name="SysTcswOut" Text="Tcsw" />
+                    <TextBlock x:Name="SysTrejOut" Text="Trej" />
+                    <TextBlock x:Name="SysTambOut" Text="Tamb" />
+                </StackPanel>
+
+
+                <Grid ColumnSpacing="8" RowSpacing="4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="130" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                    </Grid.RowDefinitions>
+
+                     <TextBlock Grid.Row="0" Grid.Column="0" Text="Cooler limit" VerticalAlignment="Center" />
+                     <TextBlock x:Name="CoolerLimText" Grid.Row="0" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                     <TextBlock Grid.Row="1" Grid.Column="0" Text="LNA limits (int)" VerticalAlignment="Center" />
+                     <TextBlock x:Name="LnaLimText" Grid.Row="1" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                     <TextBlock Grid.Row="2" Grid.Column="0" Text="LNA limits (ext)" VerticalAlignment="Center" />
+                     <TextBlock x:Name="LnaLimExtText" Grid.Row="2" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                     <TextBlock Grid.Row="3" Grid.Column="0" Text="Temp coef" VerticalAlignment="Center" />
+                     <TextBlock x:Name="TempCoefText" Grid.Row="3" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+
+                     <TextBlock Grid.Row="4" Grid.Column="0" Text="FW CRC" VerticalAlignment="Center" />
+                     <TextBlock x:Name="FwCrcText" Grid.Row="4" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                     <TextBlock Grid.Row="5" Grid.Column="0" Text="PW coef" VerticalAlignment="Center" />
+                     <TextBlock x:Name="PwCoefText" Grid.Row="5" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                </Grid>
+            </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Advanced / Diagnostics -->
+        <Border Grid.Row="2" Grid.ColumnSpan="2" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                BorderThickness="1" CornerRadius="4" Padding="8">
+            <Grid ColumnSpacing="24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="620" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Left: Advanced controls -->
+                <Grid Grid.Column="0" RowSpacing="4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="Advanced" FontWeight="SemiBold" FontSize="18" />
+                    <Grid Grid.Row="1" ColumnSpacing="8" RowSpacing="6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="120" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="36" />
+                            <RowDefinition Height="36" />
+                            <RowDefinition Height="36" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Relay:" VerticalAlignment="Center" />
+                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Spacing="16">
+                            <CheckBox x:Name="Relay1Box" Content="Bypass" MinWidth="0" />
+                            <CheckBox x:Name="Relay2Box" Content="Force" MinWidth="0" />
+                            <CheckBox x:Name="Relay3Box" Content="LNA" MinWidth="0" />
+                        </StackPanel>
+                        <Button Grid.Row="0" Grid.Column="2" Content="Set" Click="OnSetRelayClick" MinWidth="80" MinHeight="32" HorizontalAlignment="Left" Margin="30,0,0,0" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="LED:" VerticalAlignment="Center" />
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="20">
+                            <CheckBox x:Name="Led1Box" Content="Status" MinWidth="0" />
+                            <CheckBox x:Name="Led2Box" Content="Bypass" MinWidth="0" />
+                        </StackPanel>
+                        <Button Grid.Row="1" Grid.Column="2" Content="Set" Click="OnSetLedClick" MinWidth="80" MinHeight="32" HorizontalAlignment="Left" Margin="30,0,0,0" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Cd Power:" VerticalAlignment="Center" />
+                        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="12">
+                            <NumberBox x:Name="CdPowerBox" Width="90" Value="0" Minimum="0" Maximum="500" FontSize="16" />
+                        </StackPanel>
+                        <Button Grid.Row="2" Grid.Column="2" Content="Set" Click="OnSetCdPowerClick" MinWidth="80" MinHeight="32" HorizontalAlignment="Left" Margin="30,0,0,0" />
+                    </Grid>
+                </Grid>
+
+                <!-- Right: Diagnostics -->
+                <Border Grid.Column="1" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1,0,0,0" Padding="24,0,0,0">
+                    <Grid RowSpacing="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="Diagnostics" FontWeight="SemiBold" FontSize="18" />
+                    <Grid Grid.Row="1" ColumnSpacing="8" RowSpacing="4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="130" />
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="130" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="23" />
+                            <RowDefinition Height="23" />
+                            <RowDefinition Height="23" />
+                            <RowDefinition Height="23" />
+                            <RowDefinition Height="22" />
+                            <RowDefinition Height="22" />
+                        </Grid.RowDefinitions>
+
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="LNA (in/out)" VerticalAlignment="Center" />
+                        <TextBlock x:Name="LnaText" Grid.Row="0" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Relay / LED" VerticalAlignment="Center" />
+                        <TextBlock x:Name="RelayText" Grid.Row="0" Grid.Column="3" Text="-" VerticalAlignment="Center" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Run time" VerticalAlignment="Center" />
+                        <TextBlock x:Name="RunTimeText" Grid.Row="1" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="Accum time" VerticalAlignment="Center" />
+                        <TextBlock x:Name="AccumTimeText" Grid.Row="1" Grid.Column="3" Text="-" VerticalAlignment="Center" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Bootups" VerticalAlignment="Center" />
+                        <TextBlock x:Name="BootupsText" Grid.Row="2" Grid.Column="1" Text="-" VerticalAlignment="Center" />
+                        <TextBlock Grid.Row="2" Grid.Column="2" Text="Cooldown table" VerticalAlignment="Center" />
+                        <TextBlock x:Name="CdTableText" Grid.Row="2" Grid.Column="3" Text="-" VerticalAlignment="Center" />
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Fault rec" VerticalAlignment="Center" />
+                        <TextBlock x:Name="FaultRecText" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Text="-" VerticalAlignment="Center" />
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Fault first" VerticalAlignment="Center" />
+                        <TextBlock x:Name="FaultFirstText" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Text="-" VerticalAlignment="Center" TextWrapping="NoWrap" />
+
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Fault last" VerticalAlignment="Center" />
+                        <TextBlock x:Name="FaultLastText" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="3" Text="-" VerticalAlignment="Center" TextWrapping="NoWrap" />
+                    </Grid>
+                </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Chart -->
+        <Border Grid.Row="3" Grid.ColumnSpan="2"
+                BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                BorderThickness="1" CornerRadius="4" Padding="8">
+            <Grid RowSpacing="4">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="4">
+                    <TextBlock Text="Temperature" FontWeight="SemiBold" Foreground="DeepSkyBlue" />
+                    <TextBlock Text="/" FontWeight="SemiBold" />
+                    <TextBlock Text="Power" FontWeight="SemiBold" Foreground="DarkOrange" />
+                    <TextBlock Text="/" FontWeight="SemiBold" />
+                    <TextBlock Text="Trej" FontWeight="SemiBold" Foreground="Red" />
+                    <TextBlock Text="/" FontWeight="SemiBold" />
+                    <TextBlock Text="Phase" FontWeight="SemiBold" Foreground="Purple" />
+                </StackPanel>
+                <Canvas x:Name="ChartCanvas" Grid.Row="1" Background="Transparent" >
+                    <Polyline x:Name="TempLine" Stroke="DeepSkyBlue" StrokeThickness="2" />
+                    <Polyline x:Name="PowerLine" Stroke="Orange" StrokeThickness="2" />
+                    <Polyline x:Name="RejLine" Stroke="Red" StrokeThickness="2" />
+                    <Polyline x:Name="PhaseLine" Stroke="Purple" StrokeThickness="2" />
+                </Canvas>
+            </Grid>
+        </Border>
+        <!-- Log -->
+        <Border Grid.Row="4" Grid.ColumnSpan="2"
+                BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                BorderThickness="1" CornerRadius="4" Padding="8">
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="110" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" VerticalAlignment="Top" Text="Log" FontWeight="SemiBold" />
+                <TextBox x:Name="LogBox" Grid.Column="0" Margin="0,26,0,0"
+                         IsReadOnly="True" AcceptsReturn="True"
+                         TextWrapping="NoWrap" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         FontFamily="Consolas" FontSize="12" />
+                <Button Grid.Column="1" Content="Clear" HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch" Click="OnClearClick" />
+            </Grid>
+        </Border>
+        </Grid>
+    </Grid>
+</Page>

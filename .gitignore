@@ -1,0 +1,25 @@
+﻿# Build output
+x64/
+Debug/
+Release/
+Generated Files/
+*.user
+*.aps
+*.pdb
+*.ilk
+*.obj
+*.log
+.vs/
+bin/
+obj/
+
+# Windows / Visual Studio
+*.suo
+*.sdf
+*.opensdf
+*.ipch
+*.VC.db
+*.VC.opendb
+
+# Packages (restored by NuGet)
+packages/
